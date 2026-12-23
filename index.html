@@ -15,25 +15,33 @@
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--blue:#5aa9e6;--baby:#a8d8f0;--lav:#c5b3e6;--pink:#f7c8d8;--deep:#3a4a6b;--muted:#8a94b8;--cream:#fffdf8;--red:#ef6a8a;--green:#4db6a0}
-body{margin:0;font-family:-apple-system,"PingFang SC","Helvetica Neue",sans-serif;color:var(--deep);background:linear-gradient(180deg,#d6ecfa 0%,#e6ddf7 45%,#fde6ee 100%);min-height:100vh}
+body{margin:0;font-family:-apple-system,"PingFang SC","Helvetica Neue",sans-serif;color:var(--deep);background:linear-gradient(180deg,#d9ecff,#e6e2ff 48%,#ffe9f3);min-height:100vh}
 #app{max-width:520px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 16px 110px}
 h1{font-size:28px;margin:4px 0 2px}
 .sub{color:var(--muted);font-size:13px;margin-bottom:10px}
 .bubbles{display:flex;gap:8px;align-items:center;margin:8px 0 14px;flex-wrap:wrap}
-.bubble{padding:4px 12px;border-radius:999px;font-size:12px;font-weight:600;background:#fff;box-shadow:0 2px 8px rgba(120,140,200,.15)}
+.bubble{position:relative;padding:4px 12px;border-radius:999px;font-size:12px;font-weight:600;background:#fff;border:2px solid #fff;box-shadow:0 2px 8px rgba(120,140,200,.15)}
+.bubble::after{content:"";position:absolute;left:14px;bottom:-6px;width:8px;height:8px;background-color:inherit;border-right:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(45deg);border-bottom-right-radius:2px}
 .bubble.p{background:#fde0ea;color:#d45d84}.bubble.b{background:#dff2fd;color:#3d84c6}.bubble.y{background:#fff3cf;color:#a97b12}
-.card{background:rgba(255,253,248,.92);border-radius:24px;padding:18px;box-shadow:0 6px 20px rgba(120,140,200,.16);margin-bottom:14px}
+.card{background:rgba(255,253,248,.92);border:3px solid #fff;border-radius:24px;padding:18px;box-shadow:0 0 0 1px rgba(150,170,220,.35),0 6px 20px rgba(120,140,200,.16);margin-bottom:14px}
+.card.daily{background:linear-gradient(180deg,#ffeef5,#fff7fa)}
+.card.fandom{background:linear-gradient(180deg,#e8f4ff,#f4faff)}
+.summaryline{display:flex;align-items:baseline;gap:8px;margin:2px 2px 14px;font-size:15px;font-weight:700}
+.summaryline .dots{flex:1;border-bottom:2px dotted rgba(138,148,184,.55);transform:translateY(-3px)}
+.summaryline b{color:var(--red);font-size:19px;font-weight:800}
 .row{display:flex;gap:12px}.row>.card{flex:1;text-align:center;margin-bottom:0}
 .center{text-align:center}
-.avatar{width:84px;height:84px;border-radius:50%;margin:0 auto 8px;display:flex;align-items:center;justify-content:center;overflow:hidden;border:3px solid #fff;box-shadow:0 4px 12px rgba(120,140,200,.25)}
+.avatar{width:96px;height:96px;border-radius:50%;margin:0 auto 8px;display:flex;align-items:center;justify-content:center;overflow:hidden;border:3px solid #fff;box-shadow:0 4px 12px rgba(120,140,200,.25)}
 .avatar.pinkbg{background:#fdeef4}.avatar.bluebg{background:#e3f3fd}
 .avatar svg{width:76px;height:76px}
 .big{font-size:26px;font-weight:800;color:var(--red)}
 .big.green{color:var(--green)}
 .label{color:var(--muted);font-size:12px}
 .title{font-size:18px;font-weight:800;margin:2px 0}
-.btn{display:inline-block;border:0;border-radius:999px;padding:11px 20px;font-size:15px;font-weight:700;color:#fff;background:linear-gradient(90deg,var(--blue),var(--lav));cursor:pointer;width:100%}
-.btn:active{opacity:.85}
+.btn{display:inline-block;border:2.5px solid #fff;border-radius:999px;padding:11px 20px;font-size:15px;font-weight:700;color:#fff;background:linear-gradient(90deg,var(--blue),var(--lav));box-shadow:0 3px 0 rgba(90,110,180,.4);cursor:pointer;width:100%;font-family:inherit}
+.btn.blue{background:#5aa9e6}
+.btn.fan{background:linear-gradient(90deg,#5aa9e6,#a78bda)}
+.btn:active{opacity:.9;transform:translateY(2px);box-shadow:0 1px 0 rgba(90,110,180,.4)}
 .btn.soft{background:#eef4fc;color:var(--blue)}
 .btn.pink{background:linear-gradient(90deg,#f28bb0,#c5a3e6)}
 .bar{height:7px;background:#eef1f8;border-radius:99px;overflow:hidden;margin:10px 0 6px}
@@ -41,7 +49,9 @@ h1{font-size:28px;margin:4px 0 2px}
 nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));width:min(500px,calc(100% - 20px));background:rgba(255,253,248,.96);border-radius:26px;box-shadow:0 8px 26px rgba(90,110,180,.28);display:flex;padding:8px 6px;z-index:50}
 nav button{flex:1;border:0;background:none;font-size:12px;color:var(--muted);padding:7px 0;border-radius:18px;cursor:pointer;font-family:inherit}
 nav button .ic{display:block;font-size:19px;line-height:1.15}
-nav button.on{background:linear-gradient(135deg,var(--blue),var(--lav));color:#fff;font-weight:700}
+nav{align-items:center}
+nav button.on{background:#5aa9e6;color:#fff;font-weight:700;border-radius:999px;box-shadow:0 2px 0 rgba(90,110,180,.35)}
+nav button.fab{flex:none;width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#5aa9e6,#a78bda);color:#fff;font-size:28px;line-height:1;border:3px solid #fff;box-shadow:0 3px 0 rgba(90,110,180,.4);margin-left:4px;padding:0}
 .monthbar{display:flex;align-items:center;justify-content:space-between;margin:6px 0 12px}
 .monthbar button{border:0;background:#fff;width:36px;height:36px;border-radius:50%;font-size:16px;color:var(--blue);box-shadow:0 2px 8px rgba(120,140,200,.2);cursor:pointer}
 .monthbar b{font-size:17px}
@@ -49,7 +59,7 @@ input[type=search],input[type=text],input[type=number],input[type=date],select,t
 input:focus,select:focus,textarea:focus{border-color:var(--baby)}
 .search{margin-bottom:12px}
 .itemwrap{position:relative;overflow:hidden;border-radius:18px;margin-bottom:9px;background:var(--red)}
-.item{background:#fff;border-radius:18px;padding:13px 15px;display:flex;align-items:center;gap:11px;position:relative;transition:transform .18s;touch-action:pan-y}
+.item{background:#fff;border:2px solid #fff;box-shadow:0 0 0 1px rgba(150,170,220,.3);border-radius:18px;padding:13px 15px;display:flex;align-items:center;gap:11px;position:relative;transition:transform .18s;touch-action:pan-y}
 .item .cat{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:19px;flex:none}
 .item .grow{flex:1;min-width:0}
 .item .name{font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -57,15 +67,15 @@ input:focus,select:focus,textarea:focus{border-color:var(--baby)}
 .item .amt{font-weight:800;font-size:16px}
 .delbtn{position:absolute;right:0;top:0;bottom:0;width:78px;border:0;background:var(--red);color:#fff;font-weight:700;font-size:15px;cursor:pointer}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
-.chip{border:2px solid #e3e9f6;background:#fff;border-radius:999px;padding:8px 14px;font-size:14px;cursor:pointer;color:var(--deep);font-family:inherit}
+.chip{border:2px solid #fff;box-shadow:0 0 0 1px rgba(150,170,220,.35),0 2px 0 rgba(90,110,180,.25);background:#fff;border-radius:999px;padding:8px 14px;font-size:14px;cursor:pointer;color:var(--deep);font-family:inherit}
 .chip.on{border-color:var(--blue);background:#e3f3fd;font-weight:700;color:#2f76b8}
 .catgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:8px 0}
-.catbtn{border:2px solid #eef1f8;background:#fff;border-radius:16px;padding:10px 2px;font-size:13px;cursor:pointer;color:var(--deep);font-family:inherit;text-align:center}
+.catbtn{border:2px solid #fff;box-shadow:0 0 0 1px rgba(150,170,220,.3);background:#fff;border-radius:16px;padding:10px 2px;font-size:13px;cursor:pointer;color:var(--deep);font-family:inherit;text-align:center}
 .catbtn .e{display:block;font-size:21px;margin-bottom:3px}
 .catbtn.on{border-color:var(--pink);background:#fdeef4;font-weight:700}
 .modal{position:fixed;inset:0;background:rgba(58,74,107,.45);display:none;align-items:flex-end;z-index:80}
 .modal.show{display:flex}
-.sheet{background:#fffdf8;width:min(520px,100%);margin:0 auto;border-radius:26px 26px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto}
+.sheet{background:#fffdf8;border-top:3px solid #fff;width:min(520px,100%);margin:0 auto;border-radius:26px 26px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto}
 .sheet h2{margin:0 0 12px;font-size:19px}
 .field{margin-bottom:12px}.field label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px;font-weight:600}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(96px + env(safe-area-inset-bottom));background:var(--deep);color:#fff;padding:11px 18px;border-radius:999px;font-size:14px;z-index:99;display:none;box-shadow:0 6px 20px rgba(0,0,0,.25)}
@@ -78,10 +88,10 @@ input:focus,select:focus,textarea:focus{border-color:var(--baby)}
 .rank .rv{width:104px;flex:none;text-align:right;font-weight:700}
 .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--muted);margin-top:8px}
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
-.seg{display:flex;background:#eef1f8;border-radius:999px;padding:4px;margin-bottom:12px}
+.seg{display:flex;background:rgba(255,255,255,.75);border:2px solid #fff;box-shadow:0 0 0 1px rgba(150,170,220,.3);border-radius:999px;padding:4px;margin-bottom:12px}
 .seg button{flex:1;border:0;background:none;padding:9px;border-radius:999px;font-size:14px;color:var(--muted);cursor:pointer;font-family:inherit}
 .seg button.on{background:#fff;color:var(--deep);font-weight:800;box-shadow:0 2px 8px rgba(120,140,200,.2)}
-.insight{background:linear-gradient(120deg,#e3f3fd,#fdeef4);border-radius:18px;padding:14px 16px;font-size:14px;line-height:1.65;margin-bottom:14px}
+.insight{background:linear-gradient(120deg,#e3f3fd,#fdeef4);border:3px solid #fff;box-shadow:0 0 0 1px rgba(150,170,220,.35);border-radius:18px;padding:14px 16px;font-size:14px;line-height:1.65;margin-bottom:14px}
 .backup{border:2px dashed var(--lav);background:#f6f1fd}
 .small{font-size:12px;color:var(--muted);line-height:1.6}
 h3.sec{margin:4px 0 10px;font-size:16px}
@@ -154,7 +164,8 @@ function totalIncome(y,m){return Object.values(incomeByCat(y,m)).reduce((a,b)=>a
 
 /* ---------- rendering ---------- */
 const TABS=[["home","🏠","首页"],["daily","🍓","日常"],["fandom","⭐","追星"],["income","💰","收入"],["analysis","📊","分析"]];
-function renderNav(){$("#nav").innerHTML=TABS.map(t=>`<button class="${tab===t[0]?"on":""}" onclick="go('${t[0]}')"><span class="ic">${t[1]}</span>${t[2]}</button>`).join("")}
+function renderNav(){$("#nav").innerHTML=TABS.map(t=>`<button class="${tab===t[0]?"on":""}" onclick="go('${t[0]}')"><span class="ic">${t[1]}</span>${t[2]}</button>`).join("")+`<button class="fab" aria-label="记一笔" onclick="quickAdd()">+</button>`}
+function quickAdd(){if(tab==="fandom")openForm({ledger:'fandom',type:'expense'});else if(tab==="income")openForm({ledger:'daily',type:'income'});else openForm({ledger:'daily',type:'expense'})}
 function go(t){tab=t;searchQ="";render();window.scrollTo(0,0)}
 function monthBar(y,m,fn){return `<div class="monthbar"><button onclick="${fn}(-1)">‹</button><b>${y} 年 ${m} 月</b><button onclick="${fn}(1)">›</button></div>`}
 function shiftMonth(d){viewM+=d;if(viewM<1){viewM=12;viewY--}if(viewM>12){viewM=1;viewY++}render()}
@@ -198,37 +209,29 @@ function viewHome(){
   const dN=list.filter(t=>t.type==="expense"&&t.ledger==="daily").length;
   const fN=list.filter(t=>t.type==="expense"&&t.ledger==="fandom").length;
   const inc=incomeByCat(viewY,viewM),incTot=totalIncome(viewY,viewM);
+  const dInc=sum(list.filter(t=>t.type==="income"&&t.ledger==="daily"));
   const pct=v=>tot?Math.round(v/tot*100):0;
   return header("我的记账本","像手账一样，翻开今天这一页 ♡")
-  +monthBar(viewY,viewM,"shiftMonth")
-  +`<div class="card center" style="padding:14px"><div class="label">${viewM} 月支出总结 · 总支出</div><div class="big">${yuan(tot)}</div></div>
+  +`<div class="summaryline"><span>🎀 ${viewM} 月支出总结</span><span class="dots"></span><span>总支出 <b>${yuan(tot)}</b></span></div>
   <div class="row">
-    <div class="card"><div class="avatar pinkbg">${BUNNY}</div><div class="title">日常开销</div><div class="label">🍓 吃喝玩乐</div>
+    <div class="card daily"><div class="avatar pinkbg">${BUNNY}</div><div class="title">日常开销</div><div class="label">🍓 吃喝玩乐</div>
       <div class="label" style="margin-top:10px">本月支出</div><div class="big">${yuan(dExp)}</div>
       <div class="bar"><i style="width:${pct(dExp)}%"></i></div>
       <div class="label">占总支出 ${pct(dExp)}% · ${dN} 笔</div>
-      <button class="btn" style="margin-top:12px" onclick="openForm({ledger:'daily',type:'expense'})">+ 记一笔</button></div>
-    <div class="card"><div class="avatar bluebg">${DOG}</div><div class="title">追星花销</div><div class="label">⭐ TXT · &amp;TEAM</div>
+      <div class="label">收入 ${yuan(dInc)}</div>
+      <button class="btn blue" style="margin-top:12px" onclick="openForm({ledger:'daily',type:'expense'})">+ 记一笔</button></div>
+    <div class="card fandom"><div class="avatar bluebg">${DOG}</div><div class="title">追星花销</div><div class="label">⭐ TXT · &amp;TEAM</div>
       <div class="label" style="margin-top:10px">本月支出</div><div class="big">${yuan(fExp)}</div>
       <div class="bar"><i style="width:${pct(fExp)}%"></i></div>
       <div class="label">占总支出 ${pct(fExp)}% · ${fN} 笔</div>
-      <div class="label">卖了 ${yuan(sum(resaleIn(viewY,viewM)))}</div>
-      <button class="btn pink" style="margin-top:12px" onclick="openForm({ledger:'fandom',type:'expense'})">+ 记一笔</button></div>
+      <div class="label">收入 ${yuan(sum(resaleIn(viewY,viewM)))}</div>
+      <button class="btn fan" style="margin-top:12px" onclick="openForm({ledger:'fandom',type:'expense'})">+ 记一笔</button></div>
   </div>
   <div class="card" style="margin-top:14px"><div class="center"><div class="title">🍀 💰 总收入</div><div class="label">工资 · 兼职 · 副业</div>
     <div class="label" style="margin-top:8px">本月总收入</div><div class="big green">${yuan(incTot)}</div></div>
     ${INCOME_CATS.map(c=>`<div class="rank"><span class="rn">${CAT_ICON[c]} ${c}</span><span class="rb"><i style="width:${incTot?inc[c]/incTot*100:0}%;background:${PALETTE[INCOME_CATS.indexOf(c)]}"></i></span><span class="rv">${yuan(inc[c])}</span></div>`).join("")}
     <div class="small">追星售卖收入已自动计入「副业」，只算一次，不用重复记。</div>
-    <button class="btn soft" style="margin-top:10px" onclick="openForm({ledger:'daily',type:'income'})">+ 记收入</button></div>
-  <div class="card backup"><h3 class="sec">🎀 数据备份</h3>
-    <div class="small">账目只存在这台手机里。定期导出备份，换手机或清缓存时可以恢复。</div>
-    <div style="display:flex;gap:9px;margin-top:12px">
-      <button class="btn" onclick="exportJSON()">导出备份</button>
-      <button class="btn soft" onclick="exportCSV()">导出 CSV</button>
-    </div>
-    <button class="btn soft" style="margin-top:9px" onclick="document.getElementById('importFile').click()">恢复备份（导入 JSON）</button>
-    <input type="file" id="importFile" accept=".json,application/json" style="display:none" onchange="importJSON(this)">
-  </div>`;
+    <button class="btn soft" style="margin-top:10px" onclick="openForm({ledger:'daily',type:'income'})">+ 记收入</button></div>`;
 }
 function viewDaily(){
   const items=filterSearch(txIn(viewY,viewM).filter(t=>t.ledger==="daily"&&t.type==="expense").sort((a,b)=>b.date.localeCompare(a.date)));
@@ -310,7 +313,8 @@ function viewAnalysis(){
     <div class="card"><h3 class="sec">收入构成</h3>${rankHTML(INCOME_CATS.map(c=>[c,inc[c]]),incTot)}
       <div class="small">副业含追星售卖，只算一次。</div></div>
     <div class="card"><h3 class="sec">${anaY} 年 12 个月支出趋势</h3><canvas id="trend" width="880" height="360"></canvas></div>
-    <div class="card"><h3 class="sec">最大几笔支出</h3>${biggest.length?biggest.map(t=>itemHTML(t,"tx")).join(""):`<div class="empty">暂无支出</div>`}</div>`;
+    <div class="card"><h3 class="sec">最大几笔支出</h3>${biggest.length?biggest.map(t=>itemHTML(t,"tx")).join(""):`<div class="empty">暂无支出</div>`}</div>
+    <div class="small center" style="margin-top:16px">数据备份 · <a href="#" style="color:var(--muted)" onclick="exportJSON();return false">导出备份</a> · <a href="#" style="color:var(--muted)" onclick="exportCSV();return false">导出 CSV</a> · <a href="#" style="color:var(--muted)" onclick="document.getElementById('importFile').click();return false">恢复备份</a><input type="file" id="importFile" accept=".json,application/json" style="display:none" onchange="importJSON(this)"></div>`;
 }
 function drawCharts(){
   const dc=$("#donut");
